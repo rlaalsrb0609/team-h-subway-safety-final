@@ -1,0 +1,7 @@
+requests
+pandas
+python-dotenv
+fastapi
+uvicorn
+streamlit>=1.45
+openpyxl
