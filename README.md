@@ -23,6 +23,19 @@ python -m venv .venv
 ```
 이메일 입력란이 뜨면 Enter를 누른다. 브라우저에서 http://localhost:8501 을 연다.
 
+### Mac에서 실행
+Mac은 VS Code에서 터미널 → 새 터미널(zsh)을 열고 아래 명령을 한 줄씩 실행한다. 폴더 확인은 `ls requirements.txt server.py dashboard.py data/facilities.xlsx data/sample/20261122.csv`로 다섯 파일이 모두 보이면 된다.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn server:app --port 8000
+```
+첫 터미널을 켜 둔 채 두 번째 터미널에서 실행한다.
+```bash
+.venv/bin/python -m streamlit run dashboard.py
+```
+인증키를 쓸 때는 `cp .env.example .env`로 파일을 만든 뒤 편집한다.
+
 ## 시연
 배치 예정일을 고르고 ‘역별 우선순위 조회’를 누른다. 키가 없으면 화면에 ‘샘플’과 실제 분석일 2026-11-22가 표시된다. 12~18시 탭에서 역 수 30을 입력하고 자동 체크한다. 총인원 2,000명을 입력해 추천 인원 합계를 확인한다. 여러 구간에서 선택하면 총인원을 선택한 모든 역·구간에 나누어 배분한다.
 
